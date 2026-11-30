@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://voltlineelectrical.com/sitemap.xml
+Sitemap: https://voltlineelectrical.vercel.app/sitemap.xml

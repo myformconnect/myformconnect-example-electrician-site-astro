@@ -11,15 +11,14 @@ interface Props {
   image?: string;
 }
 
-const {
-  title,
-  description,
-  canonical = Astro.url.href,
-  image = '/images/hero_image.jpeg',
-} = Astro.props;
+const siteUrl = Astro.site ? Astro.site.href.replace(/\/$/, '') : 'https://voltlineelectrical.vercel.app';
+const canonicalURL = Astro.props.canonical || new URL(Astro.url.pathname, siteUrl).href;
+const rawImage = Astro.props.image || '/images/hero_image.jpeg';
+const ogImageURL = rawImage.startsWith('http') ? rawImage : new URL(rawImage, siteUrl).href;
 
 const siteName = 'Voltline Electrical';
-const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
+const fullTitle = Astro.props.title.includes(siteName) ? Astro.props.title : `${Astro.props.title} | ${siteName}`;
+const description = Astro.props.description;
 ---
 
 <!DOCTYPE html>
@@ -30,24 +29,61 @@ const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
     <meta name="robots" content="index, follow" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    <link rel="canonical" href={canonicalURL} />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
+    <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={image} />
+    <meta property="og:image" content={ogImageURL} />
     <meta property="og:site_name" content={siteName} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalURL} />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Electrician",
+      "name": "Voltline Electrical",
+      "url": "https://voltlineelectrical.vercel.app/",
+      "logo": "https://voltlineelectrical.vercel.app/images/hero_image.jpeg",
+      "image": "https://voltlineelectrical.vercel.app/images/hero_image.jpeg",
+      "description": "Licensed residential and commercial electrical contractor. Safe, compliant, and reliable electrical installations and maintenance.",
+      "telephone": "(555) 234-5678",
+      "email": "info@voltlineelectrical.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "128 Industrial Parkway, Suite 4",
+        "addressLocality": "Metro City",
+        "addressRegion": "MC",
+        "postalCode": "90210",
+        "addressCountry": "US"
+      },
+      "priceRange": "$$",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "07:00",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "08:00",
+          "closes": "14:00"
+        }
+      ]
+    })} />
 
     <!-- Booking Widget Stylesheet -->
     <link rel="stylesheet" href="/styles/booking-widget.css" />
