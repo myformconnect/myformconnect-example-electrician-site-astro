@@ -1,0 +1,536 @@
+---
+// BookingWidget.astro
+import FormAttribution from './FormAttribution.astro';
+
+interface Props {
+  showBubble?: boolean;
+}
+
+const { showBubble = true } = Astro.props;
+---
+
+<!-- Floating Bubble Button (Light, modern theme matching site aesthetic) -->
+{showBubble && (
+  <button
+    type="button"
+    class="booking-bubble-btn"
+    data-booking-popup
+    aria-label="Book a 30-minute electrical consultation"
+    title="Schedule a 30-minute consultation"
+  >
+    <span class="bubble-pulse" aria-hidden="true"></span>
+    <span class="bubble-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+        <line x1="16" y1="2" x2="16" y2="6"></line>
+        <line x1="8" y1="2" x2="8" y2="6"></line>
+        <line x1="3" y1="10" x2="21" y2="10"></line>
+      </svg>
+    </span>
+    <span class="bubble-text">
+      <strong>Book Consultation</strong>
+      <small>30 min &bull; Online / Phone</small>
+    </span>
+  </button>
+)}
+
+<!-- Booking Modal Overlay (2-section compact layout, fully visible without cutting off) -->
+<div id="booking-popup-overlay" class="mfc-booking-popup" hidden aria-hidden="true">
+  <div class="mfc-booking-popup-backdrop" data-booking-popup-close></div>
+  <div class="mfc-booking-popup-panel" role="dialog" aria-modal="true" aria-label="Electrical Service Consultation Booking">
+    <button type="button" class="mfc-booking-popup-close" data-booking-popup-close aria-label="Close booking modal">
+      &times;
+    </button>
+
+    <div class="booking-modal-layout">
+      <!-- LEFT SECTION: Short & Crisp Information -->
+      <aside class="booking-modal-info">
+        <div>
+          <div class="modal-info-brand">
+            <span class="logo-symbol">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="#F2B632" stroke="#2868D8"></polygon>
+              </svg>
+            </span>
+            <span class="logo-name">VOLTLINE</span>
+          </div>
+
+          <span class="eyebrow modal-eyebrow">Direct Scheduling</span>
+          <h2 class="modal-meeting-title">Electrical Consultation</h2>
+          <p class="modal-meeting-desc">
+            Direct 30-minute discussion with a licensed technician for advice, quotes, or repair planning.
+          </p>
+
+          <div class="modal-meta-items">
+            <div class="modal-meta-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>30 Min Consultation</span>
+            </div>
+
+            <div class="modal-meta-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span>Phone / Video Call</span>
+            </div>
+
+            <div class="modal-meta-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <span>Licensed Electrician</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-urgent-callout">
+          <span>Need immediate service?</span>
+          <a href="tel:0289124430">Call (02) 8912 4430</a>
+        </div>
+      </aside>
+
+      <!-- RIGHT SECTION: Fully Visible Compact Booking Widget -->
+      <section class="booking-modal-widget">
+        <!-- Official MyFormConnect Booking Widget -->
+        <div
+          class="mfc-booking"
+          data-booking-widget
+          data-form-uuid="c6ac1b93-bb1f-403a-b1f1-724b938a6d43"
+          data-api-base="https://myformcapture.com"
+          data-submit-url="https://myformcapture.com/f/c6ac1b93-bb1f-403a-b1f1-724b938a6d43"
+          data-meeting-title="Electrical Service Consultation"
+          data-meeting-description="Discuss your electrical service requirements, installation plans, repairs, upgrades, and other electrical work."
+          data-meeting-duration="30"
+          data-branding-name="Voltline Electrical"
+          data-branding-url="/"
+        >
+        </div>
+
+        <FormAttribution />
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- Load official MyFormConnect Booking Widget Script -->
+<script is:inline src="https://myformconnect.io/booking-widget.js"></script>
+
+<style>
+  /* ==========================================================================
+     Floating Bubble Button — Light, Clean Theme
+     ========================================================================== */
+  .booking-bubble-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 999;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    background: #FFFFFF;
+    color: var(--color-navy);
+    padding: 0.6rem 1.15rem;
+    border-radius: 9999px;
+    border: 1.5px solid var(--color-electric-blue);
+    box-shadow: 0 6px 22px rgba(40, 104, 216, 0.16), 0 2px 6px rgba(20, 40, 60, 0.08);
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .booking-bubble-btn:hover {
+    transform: translateY(-2px);
+    background: #F8FAFD;
+    border-color: var(--color-blue-hover);
+    box-shadow: 0 10px 28px rgba(40, 104, 216, 0.24);
+  }
+
+  .booking-bubble-btn:focus-visible {
+    outline: 2px solid var(--color-electric-blue);
+    outline-offset: 3px;
+  }
+
+  .bubble-pulse {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-warm-yellow);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #FFFFFF;
+    animation: bubble-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  @keyframes bubble-ping {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.4);
+      opacity: 0.7;
+    }
+  }
+
+  .bubble-icon {
+    width: 32px;
+    height: 32px;
+    background: #EEF4FD;
+    color: var(--color-electric-blue);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #D6E4FA;
+  }
+
+  .bubble-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .bubble-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .bubble-text strong {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-navy);
+  }
+
+  .bubble-text small {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--color-electric-blue);
+  }
+
+  /* ==========================================================================
+     Modal Popup Overlay — Fits Naturally Without Cutting Off
+     ========================================================================== */
+  .mfc-booking-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+  }
+
+  .mfc-booking-popup[hidden] {
+    display: none !important;
+  }
+
+  .mfc-booking-popup-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(14, 26, 39, 0.65);
+    backdrop-filter: blur(3px);
+  }
+
+  /* Panel sized naturally so nothing is clipped */
+  .mfc-booking-popup-panel {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    max-height: calc(100vh - 2.5rem);
+    overflow-y: auto;
+    z-index: 1;
+    background: var(--color-white);
+    border-radius: var(--radius-md);
+    padding: 0;
+    box-shadow: 0 20px 50px rgba(10, 20, 30, 0.28);
+    border: 1px solid var(--color-border);
+  }
+
+  .booking-modal-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 440px;
+  }
+
+  /* Left Side: Brief Information */
+  .booking-modal-info {
+    background: #F8FAFC;
+    border-right: 1px solid #E2E8F0;
+    padding: 1.75rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .modal-info-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+  }
+
+  .modal-info-brand .logo-symbol {
+    width: 24px;
+    height: 24px;
+    background: #14283C;
+    border-radius: 4px;
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-info-brand .logo-name {
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--color-navy);
+  }
+
+  .modal-eyebrow {
+    font-size: 0.72rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .modal-meeting-title {
+    font-size: 1.15rem;
+    color: var(--color-navy);
+    line-height: 1.25;
+    margin-bottom: 0.45rem;
+  }
+
+  .modal-meeting-desc {
+    font-size: 0.8125rem;
+    color: var(--color-text-light);
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+  }
+
+  .modal-meta-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .modal-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.825rem;
+    color: var(--color-navy);
+    font-weight: 600;
+  }
+
+  .modal-meta-row svg {
+    width: 16px;
+    height: 16px;
+    color: var(--color-electric-blue);
+    flex-shrink: 0;
+  }
+
+  .modal-urgent-callout {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #E2E8F0;
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .modal-urgent-callout a {
+    color: var(--color-navy);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  /* Right Side: Booking Widget Container */
+  .booking-modal-widget {
+    padding: 1.5rem 1.75rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background: var(--color-white);
+  }
+
+  /* Compact widget styling ensuring full visibility without cutting off */
+  .booking-modal-widget :global(.mfc-booking) {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .booking-modal-widget :global(.mfc-booking-header) {
+    padding-bottom: 0.4rem !important;
+    margin-bottom: 0.6rem !important;
+  }
+
+  .booking-modal-widget :global(.mfc-booking-header-heading) {
+    display: none !important;
+  }
+
+  .booking-modal-widget :global(.mfc-booking-header-label) {
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+  }
+
+  .booking-modal-widget :global(.mfc-booking-calendar-nav) {
+    margin-bottom: 0.5rem !important;
+  }
+
+  .booking-modal-widget :global(.mfc-booking-calendar-arrow) {
+    width: 1.85rem !important;
+    height: 1.85rem !important;
+    font-size: 1rem !important;
+  }
+
+  .booking-modal-widget :global(.mfc-booking-calendar-month) {
+    font-size: 0.95rem !important;
+  }
+
+  .booking-modal-widget :global(.mfc-booking-calendar-tz) {
+    display: none !important;
+  }
+
+  .booking-modal-widget :global(.mfc-booking-calendar-weekdays) {
+    margin-bottom: 0.25rem !important;
+    font-size: 0.78rem !important;
+  }
+
+  .booking-modal-widget :global(.mfc-booking-calendar-grid) {
+    gap: 3px !important;
+  }
+
+  .booking-modal-widget :global(.mfc-booking-day) {
+    min-height: 1.85rem !important;
+    font-size: 0.8125rem !important;
+    border-radius: 4px !important;
+  }
+
+  .booking-modal-widget :global(.mfc-booking-footer) {
+    margin-top: 0.75rem !important;
+    padding-top: 0.5rem !important;
+  }
+
+  .booking-modal-widget :global(.mfc-booking-btn) {
+    padding: 0.6rem 1.25rem !important;
+    font-size: 0.875rem !important;
+    display: inline-flex !important;
+  }
+
+  .booking-modal-widget :global(.mfc-booking-times-heading) {
+    font-size: 0.9rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .booking-modal-widget :global(.mfc-booking-times-grid) {
+    gap: 0.4rem !important;
+    max-height: 220px !important;
+    overflow-y: auto !important;
+  }
+
+  .booking-modal-widget :global(.mfc-booking-slot) {
+    padding: 0.45rem 0.65rem !important;
+    font-size: 0.8125rem !important;
+  }
+
+  .booking-modal-widget :global(.mfc-booking-field) {
+    margin-bottom: 0.65rem !important;
+  }
+
+  .booking-modal-widget :global(.mfc-booking-field-label) {
+    font-size: 0.8125rem !important;
+    margin-bottom: 0.2rem !important;
+  }
+
+  .booking-modal-widget :global(.mfc-booking-field-input) {
+    padding: 0.5rem 0.75rem 0.5rem 2.25rem !important;
+    font-size: 0.85rem !important;
+  }
+
+  /* REMOVE "Powered by Voltline Electrical" */
+  .booking-modal-widget :global(.mfc-booking-powered),
+  :global(.mfc-booking-powered) {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Close Button */
+  .mfc-booking-popup-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 10;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-off-white);
+    color: var(--color-navy);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .mfc-booking-popup-close:hover {
+    background: var(--color-navy);
+    color: var(--color-white);
+  }
+
+  /* Mobile responsiveness */
+  @media (max-width: 768px) {
+    .booking-modal-layout {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+
+    .booking-modal-info {
+      padding: 1.25rem;
+      border-right: none;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .modal-meeting-desc,
+    .modal-urgent-callout {
+      display: none;
+    }
+
+    .modal-meta-items {
+      flex-direction: row;
+      gap: 1rem;
+    }
+
+    .booking-modal-widget {
+      padding: 1.25rem;
+    }
+
+    .mfc-booking-popup-panel {
+      max-height: 94vh;
+    }
+
+    .booking-bubble-btn {
+      bottom: 1rem;
+      right: 1rem;
+      padding: 0.5rem 0.85rem;
+    }
+
+    .bubble-text small {
+      display: none;
+    }
+  }
+</style>

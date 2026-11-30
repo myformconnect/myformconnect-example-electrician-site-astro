@@ -1,0 +1,834 @@
+---
+// index.astro — Voltline Electrical Homepage
+import MainLayout from '../layouts/MainLayout.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+
+const services = [
+  {
+    title: 'Electrical Repairs',
+    desc: 'Troubleshooting and repair of electrical issues, faulty circuits, switches, outlets, and electrical equipment.',
+    link: '/services#repairs',
+    image: '/images/electrical_repair.jpeg',
+  },
+  {
+    title: 'Lighting Installation',
+    desc: 'Installation of indoor lighting, outdoor lighting, LED upgrades, decorative lighting, and lighting improvements.',
+    link: '/services#lighting',
+    image: '/images/lightening_installation.jpg',
+  },
+  {
+    title: 'Electrical Panel & Circuit Breakers',
+    desc: 'Electrical panel upgrades, circuit breaker replacement, troubleshooting, and electrical system improvements.',
+    link: '/services#panel',
+    image: '/images/Electrical_Panel_Circuit_Breakers.webp',
+  },
+  {
+    title: 'Wiring & Rewiring',
+    desc: 'Electrical wiring installations, upgrades, rewiring, and improvements for residential and commercial properties.',
+    link: '/services#wiring',
+    image: '/images/Wiring_and_Rewiring.jpeg',
+  },
+  {
+    title: 'Commercial Electrical Services',
+    desc: 'Electrical installation, maintenance, repairs, and improvements for offices, shops, and commercial spaces.',
+    link: '/services#commercial',
+    image: '/images/Commercial_Electrical_Services.jpeg',
+  },
+  {
+    title: 'Emergency Electrical Repairs',
+    desc: 'Prompt assistance with urgent electrical faults and safety hazards when you need it most.',
+    link: '/services#emergency',
+    image: '/images/Emergency_Electrical_Repairs.webp',
+  },
+];
+
+const featuredProjects = [
+  {
+    title: 'Modern Residential Lighting Upgrade',
+    category: 'Residential Lighting',
+    desc: 'Complete architectural lighting overhaul featuring energy-efficient recessed downlights and custom accent pendants.',
+    image: '/images/Modern_Residential_Lighting_Upgrade.jpeg',
+  },
+  {
+    title: 'Electrical Panel Improvement',
+    category: 'Switchboard Upgrade',
+    desc: 'Full distribution board modernization with high-capacity RCD breakers and dedicated surge suppressors.',
+    image: '/images/Electrical_Panel_Improvement.webp',
+  },
+  {
+    title: 'Commercial Office Wiring',
+    category: 'Commercial Fitout',
+    desc: 'Structured power routing, floor boxes, and low-glare office luminaires across a multi-zone commercial office suite.',
+    image: '/images/Commercial_Office_Wiring.webp',
+  },
+];
+---
+
+<MainLayout
+  title="Voltline Electrical | Reliable Electrical Work. Done Right."
+  description="Professional residential and commercial electrical services. Installation, repair, maintenance, and panel upgrades completed with safety and precision."
+>
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <span class="eyebrow hero-eyebrow">Professional Electrical Services</span>
+        <h1 class="hero-title">Powering homes and businesses with confidence.</h1>
+        <p class="hero-desc">
+          Reliable electrical installation, repair, maintenance and upgrades for residential and commercial properties. Professional workmanship, clear communication, and solutions built to last.
+        </p>
+        <div class="btn-group hero-actions">
+          <a href="/contact#quote" class="btn btn-accent btn-lg">Request a Quote</a>
+          <a href="/services" class="btn btn-secondary btn-lg">Explore Our Services</a>
+        </div>
+        <div class="hero-contact-strip">
+          <div class="strip-item">
+            <span class="strip-label">Direct Phone Line:</span>
+            <a href="tel:0289124430" class="strip-value">(02) 8912 4430</a>
+          </div>
+          <div class="strip-divider" aria-hidden="true"></div>
+          <div class="strip-item">
+            <span class="strip-label">Service Area:</span>
+            <span class="strip-value">Greater Metro & Suburbs</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-image-frame">
+          <img
+            src="/images/hero_image.jpeg"
+            alt="Licensed electrician installing and inspecting electrical equipment safely"
+            width="600"
+            height="450"
+            loading="eager"
+          />
+          <div class="hero-badge">
+            <span class="hero-badge-title">Licensed & Insured</span>
+            <span class="hero-badge-subtitle">Residential & Commercial</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Section -->
+  <section class="trust-bar" aria-label="Why customers trust us">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <div class="trust-text">
+            <h4>Safety-First Approach</h4>
+            <p>Strict compliance with electrical standards and regulations.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+          <div class="trust-text">
+            <h4>Professional Workmanship</h4>
+            <p>Clean, accurate, and durable installations on every job.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <div class="trust-text">
+            <h4>Reliable Service</h4>
+            <p>Punctual arrival, respected schedules, and tidy workspace.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <div class="trust-text">
+            <h4>Clear Communication</h4>
+            <p>Upfront explanations and transparent, honest pricing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Introduction Section -->
+  <section class="section section-intro">
+    <div class="container">
+      <div class="intro-grid">
+        <div class="intro-visual">
+          <img
+            src="/images/about_our_work_.webp"
+            alt="Quality electrical equipment and switchboard wiring"
+            width="560"
+            height="420"
+            loading="lazy"
+            class="intro-img"
+          />
+        </div>
+        <div class="intro-content">
+          <span class="eyebrow">About Our Work</span>
+          <h2>Electrical work you can rely on.</h2>
+          <p class="lead">
+            From everyday electrical repairs to complete installations and upgrades, Voltline Electrical provides practical electrical solutions for homes and businesses.
+          </p>
+          <p>
+            The team focuses on reliable service, attention to detail, and work completed with safety and quality in mind. We understand that electrical work requires precision and accountability, which is why we approach every project with clean wiring practices, proper testing protocols, and complete transparency.
+          </p>
+          <div class="intro-highlights">
+            <div class="highlight-item">
+              <span class="highlight-num">01</span>
+              <div class="highlight-info">
+                <strong>Upfront Consultation</strong>
+                <span>Clear assessments before work begins with no hidden surprises.</span>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-num">02</span>
+              <div class="highlight-info">
+                <strong>Verified Compliance</strong>
+                <span>Work tested to national electrical safety guidelines and certified.</span>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top: 1.75rem;">
+            <a href="/about" class="btn btn-secondary">Learn More About Voltline</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Preview Section -->
+  <section class="section section-bg-alt">
+    <div class="container">
+      <div class="section-header-split">
+        <div>
+          <span class="eyebrow">Comprehensive Capabilities</span>
+          <h2>Our Core Electrical Services</h2>
+          <p class="section-desc">Reliable residential and commercial electrical work handled by certified technicians.</p>
+        </div>
+        <div>
+          <a href="/services" class="btn btn-primary">View All 8 Services &rarr;</a>
+        </div>
+      </div>
+
+      <div class="services-overview-grid">
+        {services.map((service) => (
+          <article class="service-preview-card">
+            <div class="service-card-image">
+              <img src={service.image} alt={service.title} loading="lazy" />
+            </div>
+            <div class="service-card-body">
+              <h3>{service.title}</h3>
+              <p>{service.desc}</p>
+              <a href={service.link} class="service-link">
+                Learn more <span>&rarr;</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section class="section section-why">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="eyebrow">The Voltline Difference</span>
+        <h2>Why Customers Choose Voltline Electrical</h2>
+        <p class="section-desc">Practical, high-standard electrical work delivered with honest communication and respect for your property.</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-badge">01</div>
+          <h3>Quality Workmanship</h3>
+          <p>Every job receives meticulous attention to detail and a steadfast focus on reliable, durable results that stand the test of time.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-badge">02</div>
+          <h3>Safety Comes First</h3>
+          <p>Electrical work is approached with rigorous care, certified protective practices, and responsible compliance with all regulatory codes.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-badge">03</div>
+          <h3>Clear Communication</h3>
+          <p>Customers receive straightforward explanations, honest project timelines, transparent quotes, and clear expectations without technical jargon.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-badge">04</div>
+          <h3>Dependable Service</h3>
+          <p>Professional service with genuine respect for the customer's property, tight schedules, cleanliness, and exact requirements.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects Section -->
+  <section class="section section-bg-alt">
+    <div class="container">
+      <div class="section-header-split">
+        <div>
+          <span class="eyebrow">Recent Work</span>
+          <h2>Featured Electrical Projects</h2>
+          <p class="section-desc">A showcase of recent residential upgrades, panel modernizations, and commercial fitouts.</p>
+        </div>
+        <div>
+          <a href="/projects" class="btn btn-secondary">Explore All Projects</a>
+        </div>
+      </div>
+
+      <div class="projects-featured-grid">
+        {featuredProjects.map((p) => (
+          <article class="project-featured-card">
+            <div class="project-img-wrap">
+              <img src={p.image} alt={p.title} loading="lazy" />
+              <span class="project-cat-tag">{p.category}</span>
+            </div>
+            <div class="project-body">
+              <h3>{p.title}</h3>
+              <p>{p.desc}</p>
+              <a href="/projects" class="project-read-more">View project scope &rarr;</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Quote Section -->
+  <section class="section section-quote" id="home-quote">
+    <div class="container">
+      <div class="quote-section-grid">
+        <div class="quote-section-copy">
+          <span class="eyebrow">Fast & Transparent</span>
+          <h2>Ready to get your electrical work sorted?</h2>
+          <p class="lead">
+            Whether you need a quick repair, a complete switchboard upgrade, or a comprehensive lighting redesign, our licensed team is ready to assist.
+          </p>
+          <div class="quote-check-list">
+            <div class="check-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Upfront pricing with no hidden surprises</span>
+            </div>
+            <div class="check-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Qualified, certified, and insured electricians</span>
+            </div>
+            <div class="check-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Clean, tidy workmanship and property respect</span>
+            </div>
+          </div>
+
+          <div class="call-banner">
+            <div>
+              <span class="call-banner-label">Prefer to speak to a technician?</span>
+              <strong class="call-banner-number"><a href="tel:0289124430">(02) 8912 4430</a></strong>
+            </div>
+            <span class="call-banner-hours">Mon–Fri: 7:00 AM – 5:30 PM</span>
+          </div>
+        </div>
+
+        <div class="quote-section-form">
+          <QuoteForm id="homepage-quote-form" />
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  /* Hero Section */
+  .hero-section {
+    padding: 4.5rem 0 5rem;
+    background-color: var(--color-white);
+    position: relative;
+  }
+
+  .hero-container {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    margin-bottom: 1rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.35rem, 4vw, 3.4rem);
+    margin-bottom: 1.25rem;
+    color: var(--color-navy);
+  }
+
+  .hero-desc {
+    font-size: 1.15rem;
+    line-height: 1.65;
+    margin-bottom: 2rem;
+    color: var(--color-text-light);
+  }
+
+  .hero-actions {
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-contact-strip {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--color-light-gray);
+  }
+
+  .strip-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .strip-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-muted);
+    font-weight: 600;
+  }
+
+  .strip-value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-navy);
+  }
+
+  .strip-divider {
+    width: 1px;
+    height: 32px;
+    background-color: var(--color-light-gray);
+  }
+
+  .hero-visual {
+    position: relative;
+  }
+
+  .hero-image-frame {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 12px 32px rgba(20, 40, 60, 0.12);
+  }
+
+  .hero-image-frame img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    background: rgba(20, 40, 60, 0.92);
+    backdrop-filter: blur(4px);
+    color: var(--color-white);
+    padding: 0.85rem 1.25rem;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--color-warm-yellow);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-badge-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-badge-subtitle {
+    font-size: 0.78rem;
+    color: #B5C2D0;
+  }
+
+  /* Intro Section */
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .intro-img {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+  }
+
+  .intro-content h2 {
+    margin-bottom: 1.25rem;
+  }
+
+  .intro-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-light-gray);
+  }
+
+  .highlight-item {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+  }
+
+  .highlight-num {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-electric-blue);
+    line-height: 1;
+    font-family: var(--font-mono);
+  }
+
+  .highlight-info strong {
+    display: block;
+    color: var(--color-navy);
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .highlight-info span {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    line-height: 1.4;
+  }
+
+  /* Section Header Split */
+  .section-header-split {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    gap: 2rem;
+  }
+
+  /* Services Grid */
+  .services-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+
+  .service-preview-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .service-preview-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .service-card-image {
+    height: 200px;
+    overflow: hidden;
+  }
+
+  .service-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-normal);
+  }
+
+  .service-preview-card:hover .service-card-image img {
+    transform: scale(1.03);
+  }
+
+  .service-card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .service-card-body h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.65rem;
+    color: var(--color-navy);
+  }
+
+  .service-card-body p {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    margin-bottom: 1.25rem;
+    flex-grow: 1;
+  }
+
+  .service-link {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-electric-blue);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  /* Why Choose Us */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .why-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 2rem 1.5rem;
+    position: relative;
+    border-top: 3px solid var(--color-electric-blue);
+  }
+
+  .why-badge {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-electric-blue);
+    background: rgba(40, 104, 216, 0.08);
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    margin-bottom: 1rem;
+  }
+
+  .why-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .why-card p {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* Featured Projects */
+  .projects-featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+
+  .project-featured-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .project-img-wrap {
+    height: 240px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .project-cat-tag {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: rgba(20, 40, 60, 0.88);
+    color: var(--color-white);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+  }
+
+  .project-body {
+    padding: 1.5rem;
+  }
+
+  .project-body h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-body p {
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    margin-bottom: 1rem;
+  }
+
+  .project-read-more {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-electric-blue);
+  }
+
+  /* Quick Quote Section */
+  .quote-section-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .quote-section-copy h2 {
+    margin-bottom: 1rem;
+  }
+
+  .quote-check-list {
+    margin: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--color-charcoal);
+  }
+
+  .check-item svg {
+    width: 20px;
+    height: 20px;
+    color: var(--color-electric-blue);
+    flex-shrink: 0;
+  }
+
+  .call-banner {
+    background: var(--color-off-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .call-banner-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+  }
+
+  .call-banner-number {
+    font-size: 1.2rem;
+    color: var(--color-navy);
+  }
+
+  .call-banner-number a {
+    color: var(--color-navy);
+  }
+
+  .call-banner-hours {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    text-align: right;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .hero-container {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .hero-image-frame img {
+      height: 380px;
+    }
+
+    .services-overview-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .why-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-featured-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quote-section-grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .intro-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .intro-img {
+      height: 300px;
+    }
+
+    .section-header-split {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .services-overview-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .why-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .projects-featured-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .call-banner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

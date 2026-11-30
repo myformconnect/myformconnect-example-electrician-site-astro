@@ -1,0 +1,402 @@
+---
+// services.astro — Voltline Electrical Services Page
+import MainLayout from '../layouts/MainLayout.astro';
+
+const servicesList = [
+  {
+    id: 'repairs',
+    title: 'Electrical Repairs',
+    category: 'Repairs & Diagnostics',
+    desc: 'Troubleshooting and repair of electrical issues, faulty circuits, switches, outlets, and electrical equipment.',
+    details: [
+      'Fault finding and circuit diagnosis',
+      'Power point, socket, and dimmer switch repairs',
+      'Tripping circuit breaker resolution',
+      'Appliance and fixed equipment power connections',
+    ],
+    image: '/images/electrical_repair.jpeg',
+  },
+  {
+    id: 'lighting',
+    title: 'Lighting Installation',
+    category: 'Indoor & Outdoor Lighting',
+    desc: 'Installation of indoor lighting, outdoor lighting, LED upgrades, decorative lighting, and lighting improvements.',
+    details: [
+      'Energy-efficient LED downlight conversions',
+      'Pendant lighting and architectural fixtures',
+      'Security lighting and sensor-activated floodlights',
+      'Smart dimmer controls and ambient mood lighting',
+    ],
+    image: '/images/lightening_installation.jpg',
+  },
+  {
+    id: 'wiring',
+    title: 'Wiring & Rewiring',
+    category: 'Cabling & Infrastructure',
+    desc: 'Electrical wiring installations, upgrades, rewiring, and improvements for residential and commercial properties.',
+    details: [
+      'Complete and partial home rewiring',
+      'Extension and renovation electrical rough-ins',
+      'Conduit installation and cable containment',
+      'Dedicated power circuits for heavy appliances',
+    ],
+    image: '/images/Wiring_and_Rewiring.jpeg',
+  },
+  {
+    id: 'panel',
+    title: 'Electrical Panel & Circuit Breakers',
+    category: 'Power Distribution',
+    desc: 'Electrical panel upgrades, circuit breaker replacement, troubleshooting, and electrical system improvements.',
+    details: [
+      'Modern switchboard replacements and upgrades',
+      'Residual Current Device (RCD) and safety switch installation',
+      'Whole-home surge protection units',
+      'Capacity expansion for solar, EV chargers, and heat pumps',
+    ],
+    image: '/images/Electrical_Panel_Circuit_Breakers.webp',
+  },
+  {
+    id: 'fan',
+    title: 'Fan Installation',
+    category: 'Ventilation & Airflow',
+    desc: 'Installation, replacement, and electrical connection of ceiling fans and other ventilation equipment.',
+    details: [
+      'AC and ultra-quiet DC ceiling fan installations',
+      'Bathroom exhaust fans and timer relays',
+      'Kitchen rangehood and ventilation duct connections',
+      'Ceiling fan light kit wiring and wall speed controls',
+    ],
+    image: '/images/Ceiling_Fan_Installation.jpeg',
+  },
+  {
+    id: 'commercial',
+    title: 'Commercial Electrical Services',
+    category: 'Business & Facilities',
+    desc: 'Electrical installation, maintenance, repairs, and improvements for offices, shops, and commercial spaces.',
+    details: [
+      'Office fitouts, sub-boards, and structured floor boxes',
+      'Retail display lighting and emergency exit sign compliance',
+      'Three-phase power circuits and commercial equipment',
+      'Scheduled electrical maintenance and compliance logging',
+    ],
+    image: '/images/Commercial_Electrical_Services.jpeg',
+  },
+  {
+    id: 'inspections',
+    title: 'Electrical Inspections',
+    category: 'Safety & Compliance',
+    desc: 'Electrical system checks, troubleshooting, and inspection-related services.',
+    details: [
+      'Pre-purchase and pre-renovation safety audits',
+      'Earth continuity and loop impedance verification',
+      'Thermal switchboard checks for hot connections',
+      'Comprehensive safety documentation and advisory',
+    ],
+    image: '/images/Electrical_Inspections.jpeg',
+  },
+  {
+    id: 'emergency',
+    title: 'Emergency Electrical Repairs',
+    category: 'Urgent Response',
+    desc: 'Assistance with urgent electrical problems where service availability permits.',
+    details: [
+      'Immediate isolation of electrical hazards and burning smells',
+      'Total power loss and phase outage diagnostics',
+      'Storm, water, and impact damage restoration',
+      'Priority dispatch for urgent residential and commercial faults',
+    ],
+    image: '/images/Emergency_Electrical_Repairs.webp',
+  },
+];
+---
+
+<MainLayout
+  title="Electrical Services | Voltline Electrical"
+  description="Professional electrical repairs, lighting installations, panel upgrades, rewiring, fan installations, and commercial services by licensed technicians."
+>
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <span class="eyebrow">Our Services</span>
+      <h1>Comprehensive Electrical Services</h1>
+      <p class="lead">
+        From everyday switch repairs to complete commercial installations, Voltline Electrical provides reliable, compliant electrical workmanship tailored to your property.
+      </p>
+    </div>
+  </section>
+
+  <!-- Services Detailed List -->
+  <section class="section">
+    <div class="container">
+      <div class="services-list-container">
+        {servicesList.map((service, index) => (
+          <article class={`service-detail-row ${index % 2 === 1 ? 'reverse' : ''}`} id={service.id}>
+            <div class="service-detail-visual">
+              <img
+                src={service.image}
+                alt={service.title}
+                width="560"
+                height="380"
+                loading={index < 2 ? 'eager' : 'lazy'}
+              />
+            </div>
+            <div class="service-detail-content">
+              <span class="service-cat-badge">{service.category}</span>
+              <h2>{service.title}</h2>
+              <p class="service-desc">{service.desc}</p>
+              <div class="service-points">
+                <span class="points-label">Scope of Service Includes:</span>
+                <ul>
+                  {service.details.map((point) => (
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="service-action">
+                <a href={`/contact?service=${encodeURIComponent(service.title)}#quote`} class="btn btn-primary">
+                  Request Quote for {service.title}
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Standards Callout -->
+  <section class="section section-bg-navy">
+    <div class="container">
+      <div class="standards-inner">
+        <div>
+          <span class="eyebrow">Our Standards</span>
+          <h2>Every job completed to code. Guaranteed.</h2>
+          <p>
+            Electrical work isn't just about getting power through wires—it's about long-term reliability, thermal safety, and strict compliance with national electrical standards. Our qualified team uses only certified materials, clean conduits, and calibrated testing instruments.
+          </p>
+        </div>
+        <div class="standards-stats">
+          <div class="stat-box">
+            <span class="stat-label">Standards Compliance</span>
+            <span class="stat-val">AS/NZS 3000</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Workmanship Guarantee</span>
+            <span class="stat-val">100% Guaranteed</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Response Time</span>
+            <span class="stat-val">Fast & Reliable</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="section section-bg-alt text-center">
+    <div class="container container-narrow">
+      <span class="eyebrow">Get Started</span>
+      <h2>Have an electrical job in mind?</h2>
+      <p class="lead" style="margin-bottom: 2rem;">
+        Speak with our friendly team today for advice, quotes, or to schedule an on-site consultation.
+      </p>
+      <div class="btn-group" style="justify-content: center;">
+        <a href="/contact#quote" class="btn btn-accent btn-lg">Request a Free Quote</a>
+        <a href="/contact" data-booking-popup class="btn btn-secondary btn-lg">Book a Consultation</a>
+      </div>
+      <p class="service-prep-hint" style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--color-muted);">
+        Already have an appointment scheduled? <a href="/prepare-for-service" style="color: var(--color-electric-blue); font-weight: 600;">Share service preparation details &rarr;</a>
+      </p>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .page-header {
+    background-color: var(--color-off-white);
+    padding: 4.5rem 0 3.5rem;
+    border-bottom: 1px solid var(--color-light-gray);
+  }
+
+  .page-header h1 {
+    margin-bottom: 1rem;
+  }
+
+  .page-header .lead {
+    max-width: 720px;
+  }
+
+  /* Services Detailed Rows */
+  .services-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4.5rem;
+  }
+
+  .service-detail-row {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 4rem;
+    align-items: center;
+    padding-bottom: 4rem;
+    border-bottom: 1px solid var(--color-light-gray);
+  }
+
+  .service-detail-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .service-detail-row.reverse {
+    grid-template-columns: 1.15fr 1fr;
+  }
+
+  .service-detail-row.reverse .service-detail-visual {
+    order: 2;
+  }
+
+  .service-detail-row.reverse .service-detail-content {
+    order: 1;
+  }
+
+  .service-detail-visual img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+  }
+
+  .service-cat-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-electric-blue);
+    background: rgba(40, 104, 216, 0.08);
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
+  }
+
+  .service-detail-content h2 {
+    font-size: 1.85rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .service-desc {
+    font-size: 1.05rem;
+    color: var(--color-text-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .service-points {
+    margin-bottom: 1.75rem;
+    padding: 1.25rem;
+    background: var(--color-off-white);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-light-gray);
+  }
+
+  .points-label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-navy);
+    margin-bottom: 0.75rem;
+  }
+
+  .service-points ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .service-points li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.9rem;
+    color: var(--color-charcoal);
+  }
+
+  .service-points svg {
+    width: 16px;
+    height: 16px;
+    color: var(--color-electric-blue);
+    flex-shrink: 0;
+  }
+
+  /* Standards Inner */
+  .standards-inner {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .standards-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .stat-box {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem 1.5rem;
+  }
+
+  .stat-label {
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #9AAEC2;
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-val {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-warm-yellow);
+  }
+
+  @media (max-width: 960px) {
+    .service-detail-row,
+    .service-detail-row.reverse {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .service-detail-row.reverse .service-detail-visual {
+      order: 1;
+    }
+
+    .service-detail-row.reverse .service-detail-content {
+      order: 2;
+    }
+
+    .service-detail-visual img {
+      height: 300px;
+    }
+
+    .standards-inner {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+</style>

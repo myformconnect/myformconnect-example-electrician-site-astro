@@ -1,0 +1,355 @@
+---
+// prepare-for-service.astro — Voltline Electrical Service Preparation Page
+import MainLayout from '../layouts/MainLayout.astro';
+import ServicePreparationForm from '../components/ServicePreparationForm.astro';
+import BookingWidget from '../components/BookingWidget.astro';
+---
+
+<MainLayout
+  title="Prepare for Your Electrical Service Visit | Voltline Electrical"
+  description="Tell Voltline Electrical about your upcoming electrical service, issue, property and access requirements. Upload optional photos or videos to help us prepare before arriving."
+  image="/images/Electrical_Inspections.jpeg"
+>
+  <!-- Hero Section -->
+  <section class="prep-hero-section">
+    <div class="container prep-hero-container">
+      <div class="prep-hero-content">
+        <div class="prep-badge-strip">
+          <span class="prep-time-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Takes approximately 3–4 minutes
+          </span>
+          <span class="prep-optional-badge">Photos &amp; videos optional</span>
+        </div>
+
+        <h1 class="prep-hero-title">Help us arrive prepared.</h1>
+
+        <p class="lead prep-hero-lead">
+          Tell us a little about the electrical work you need. The more we understand before arriving, the better we can prepare with the right tools, materials and equipment for your service visit.
+        </p>
+
+        <div class="prep-photo-notice">
+          <div class="photo-notice-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+          </div>
+          <div class="photo-notice-text">
+            <strong>Photos and videos are optional, but they can be very helpful.</strong>
+            <p>A quick photo of the affected area, electrical equipment or the issue itself can help us understand the job before we arrive.</p>
+          </div>
+        </div>
+
+        <div class="prep-hero-actions">
+          <a href="#preparation-form-container" class="btn btn-primary btn-lg">
+            Start Your Service Details &darr;
+          </a>
+          <span class="prep-hero-note">Not sure about technical details? That's completely fine.</span>
+        </div>
+      </div>
+
+      <div class="prep-hero-visual">
+        <div class="prep-visual-card">
+          <img
+            src="/images/Electrical_Inspections.jpeg"
+            alt="Licensed electrician using calibrated electrical testing equipment"
+            width="560"
+            height="440"
+            loading="eager"
+            class="prep-hero-img"
+          />
+          <div class="prep-visual-overlay">
+            <strong>Targeted Technical Preparation</strong>
+            <span>Equipping our vans with the exact materials and testing gear for your job.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value Highlights Strip -->
+  <section class="prep-benefits-bar" aria-label="Why this helps your service visit">
+    <div class="container">
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+          </div>
+          <div>
+            <h4>Right Parts On-Board</h4>
+            <p>Reduces unnecessary supply runs and speeds up repairs.</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h4>Clear Job Context</h4>
+            <p>Our electricians understand symptoms before stepping on-site.</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <div>
+            <h4>Appropriate Access Gear</h4>
+            <p>Ensures tall ladders, scaffolding, or team support are planned.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form Section -->
+  <section class="section prep-main-section">
+    <div class="container container-narrow">
+      <ServicePreparationForm />
+    </div>
+  </section>
+
+  <!-- Floating Consultation Bubble -->
+  <BookingWidget />
+</MainLayout>
+
+<style>
+  /* Hero Section */
+  .prep-hero-section {
+    background-color: var(--color-off-white);
+    padding: 4.5rem 0 4rem;
+    border-bottom: 1px solid var(--color-light-gray);
+  }
+
+  .prep-hero-container {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  .prep-badge-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .prep-time-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-electric-blue);
+    background: #EEF4FD;
+    border: 1px solid #D6E4FA;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+  }
+
+  .prep-time-badge svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .prep-optional-badge {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+
+  .prep-hero-title {
+    font-size: clamp(2.25rem, 3.8vw, 3.25rem);
+    margin-bottom: 1.15rem;
+    color: var(--color-navy);
+  }
+
+  .prep-hero-lead {
+    margin-bottom: 1.75rem;
+  }
+
+  /* Photo Notice Card */
+  .prep-photo-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background: var(--color-white);
+    border: 1px solid #D6E2EF;
+    border-left: 4px solid var(--color-electric-blue);
+    border-radius: var(--radius-sm);
+    padding: 1.15rem 1.25rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(20, 40, 60, 0.04);
+  }
+
+  .photo-notice-icon {
+    width: 36px;
+    height: 36px;
+    background: #EEF4FD;
+    color: var(--color-electric-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .photo-notice-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .photo-notice-text strong {
+    display: block;
+    font-size: 0.925rem;
+    color: var(--color-navy);
+    margin-bottom: 0.2rem;
+  }
+
+  .photo-notice-text p {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  .prep-hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .prep-hero-note {
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+
+  /* Visual Card */
+  .prep-visual-card {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+  }
+
+  .prep-hero-img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+  }
+
+  .prep-visual-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(20, 40, 60, 0.95), rgba(20, 40, 60, 0.4) 75%, transparent);
+    color: var(--color-white);
+    padding: 2rem 1.5rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .prep-visual-overlay strong {
+    font-size: 0.95rem;
+    color: var(--color-warm-yellow);
+    margin-bottom: 0.2rem;
+  }
+
+  .prep-visual-overlay span {
+    font-size: 0.825rem;
+    color: #B5C2D0;
+    line-height: 1.4;
+  }
+
+  /* Benefits Bar */
+  .prep-benefits-bar {
+    background: var(--color-white);
+    border-bottom: 1px solid var(--color-light-gray);
+    padding: 2rem 0;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .benefit-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(40, 104, 216, 0.08);
+    color: var(--color-electric-blue);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .benefit-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .benefit-item h4 {
+    font-size: 0.95rem;
+    color: var(--color-navy);
+    margin-bottom: 0.15rem;
+  }
+
+  .benefit-item p {
+    font-size: 0.825rem;
+    color: var(--color-muted);
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  .prep-main-section {
+    padding-top: 4rem;
+    padding-bottom: 5.5rem;
+  }
+
+  @media (max-width: 960px) {
+    .prep-hero-container {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .prep-hero-img {
+      height: 320px;
+    }
+
+    .benefits-grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  }
+</style>

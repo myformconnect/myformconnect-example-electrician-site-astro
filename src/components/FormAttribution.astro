@@ -1,0 +1,27 @@
+---
+// FormAttribution.astro
+---
+<div class="form-attribution">
+  Powered by <a href="https://myformcapture.com" target="_blank" rel="noopener noreferrer">MyFormConnect</a>
+</div>
+
+<style>
+  .form-attribution {
+    margin-top: 1.25rem;
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+    text-align: center;
+  }
+
+  .form-attribution a {
+    color: var(--color-electric-blue);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color var(--transition-fast);
+  }
+
+  .form-attribution a:hover {
+    color: var(--color-blue-hover);
+  }
+</style>

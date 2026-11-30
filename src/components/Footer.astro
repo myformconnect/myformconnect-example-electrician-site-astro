@@ -1,0 +1,323 @@
+---
+// Footer.astro
+---
+<footer class="site-footer">
+  <!-- Top Footer CTA Bar -->
+  <div class="footer-cta-bar">
+    <div class="container footer-cta-inner">
+      <div>
+        <h3 class="footer-cta-title">Need reliable electrical services?</h3>
+        <p class="footer-cta-desc">Speak with our licensed electrical contractors today for upfront pricing and dependable workmanship.</p>
+      </div>
+      <div class="btn-group">
+        <a href="/contact#quote" class="btn btn-accent btn-lg">Request a Quote</a>
+        <a href="tel:0289124430" class="btn btn-outline-white btn-lg">Call (02) 8912 4430</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Footer Content -->
+  <div class="container footer-main">
+    <div class="footer-grid">
+      <!-- Col 1: Brand & Bio -->
+      <div class="footer-col brand-col">
+        <a href="/" class="footer-logo">
+          <span class="logo-symbol">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="#F2B632" stroke="#2868D8"></polygon>
+            </svg>
+          </span>
+          <span class="logo-text">
+            <span class="logo-name">VOLTLINE</span>
+            <span class="logo-sub">ELECTRICAL</span>
+          </span>
+        </a>
+        <p class="footer-tagline"><strong>Reliable electrical work. Done right.</strong></p>
+        <p class="footer-bio">
+          Voltline Electrical provides practical, high-standard electrical solutions for residential and commercial clients. We emphasize safety, meticulous workmanship, and clear communication on every job.
+        </p>
+      </div>
+
+      <!-- Col 2: Services Links -->
+      <div class="footer-col">
+        <h4 class="footer-heading">Services</h4>
+        <ul class="footer-links">
+          <li><a href="/services#repairs">Electrical Repairs</a></li>
+          <li><a href="/services#lighting">Lighting Installation</a></li>
+          <li><a href="/services#wiring">Wiring & Rewiring</a></li>
+          <li><a href="/services#panel">Electrical Panels & Breakers</a></li>
+          <li><a href="/services#fan">Ceiling Fan Installation</a></li>
+          <li><a href="/services#commercial">Commercial Electrical</a></li>
+          <li><a href="/services#inspections">Electrical Inspections</a></li>
+          <li><a href="/services#emergency">Emergency Repairs</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Navigation Links -->
+      <div class="footer-col">
+        <h4 class="footer-heading">Company</h4>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/services">Our Services</a></li>
+          <li><a href="/projects">Recent Projects</a></li>
+          <li><a href="/about">About Voltline</a></li>
+          <li><a href="/contact">Contact & Quotes</a></li>
+          <li><a href="/prepare-for-service">Prepare for Your Visit</a></li>
+          <li><a href="/contact" data-booking-popup>Schedule Consultation</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Contact & Service Area -->
+      <div class="footer-col contact-col">
+        <h4 class="footer-heading">Contact Details</h4>
+        <ul class="footer-contact-list">
+          <li>
+            <span class="contact-label">Phone:</span>
+            <a href="tel:0289124430">(02) 8912 4430</a>
+          </li>
+          <li>
+            <span class="contact-label">Email:</span>
+            <a href="mailto:info@voltlineelectrical.com">info@voltlineelectrical.com</a>
+          </li>
+          <li>
+            <span class="contact-label">Service Area:</span>
+            <span>Greater Metropolitan Area & Surrounding Suburbs</span>
+          </li>
+          <li>
+            <span class="contact-label">Business Hours:</span>
+            <span>Mon – Fri: 7:00 AM – 5:30 PM</span>
+            <span class="emergency-badge">24/7 Emergency Repairs Available</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom">
+      <p class="copyright">
+        &copy; {new Date().getFullYear()} Voltline Electrical. All rights reserved.
+      </p>
+      <p class="footer-disclaimer">
+        Professional residential & commercial electrical contractor. Demo site for Voltline Electrical.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--color-navy);
+    color: #B5C2D0;
+    margin-top: auto;
+  }
+
+  /* Top CTA Bar */
+  .footer-cta-bar {
+    background-color: #0E1D2D;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 3rem 0;
+  }
+
+  .footer-cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .footer-cta-title {
+    color: var(--color-white);
+    font-size: 1.5rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .footer-cta-desc {
+    color: #9AAEC2;
+    margin: 0;
+    font-size: 1rem;
+    max-width: 600px;
+  }
+
+  /* Main Footer */
+  .footer-main {
+    padding-top: 4rem;
+    padding-bottom: 2rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+    gap: 3rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .brand-col .footer-tagline {
+    color: var(--color-white);
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .footer-bio {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: #9AAEC2;
+  }
+
+  /* Logo */
+  .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+  }
+
+  .logo-symbol {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1C334D;
+    border-radius: 6px;
+    padding: 5px;
+    color: var(--color-warm-yellow);
+  }
+
+  .logo-symbol svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .logo-name {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--color-white);
+  }
+
+  .logo-sub {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: #5593F6;
+  }
+
+  /* Headings & Links */
+  .footer-heading {
+    color: var(--color-white);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.02em;
+  }
+
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .footer-links a {
+    color: #9AAEC2;
+    font-size: 0.875rem;
+    transition: color var(--transition-fast);
+  }
+
+  .footer-links a:hover {
+    color: var(--color-white);
+  }
+
+  /* Contact List */
+  .footer-contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    font-size: 0.875rem;
+  }
+
+  .contact-label {
+    display: block;
+    color: var(--color-white);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.15rem;
+  }
+
+  .footer-contact-list a {
+    color: #5593F6;
+  }
+
+  .footer-contact-list a:hover {
+    color: var(--color-white);
+  }
+
+  .emergency-badge {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-size: 0.75rem;
+    color: var(--color-warm-yellow);
+    background: rgba(242, 182, 50, 0.12);
+    border: 1px solid rgba(242, 182, 50, 0.3);
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+
+  /* Bottom Bar */
+  .footer-bottom {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.8125rem;
+    color: #798D9F;
+  }
+
+  .footer-bottom p {
+    margin: 0;
+    color: #798D9F;
+  }
+
+  @media (max-width: 960px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem;
+    }
+
+    .footer-cta-inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

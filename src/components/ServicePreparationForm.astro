@@ -1,0 +1,1820 @@
+---
+// ServicePreparationForm.astro
+import FormAttribution from './FormAttribution.astro';
+
+interface Props {
+  id?: string;
+}
+
+const { id = "service-preparation-form" } = Astro.props;
+---
+
+<div class="prep-form-wrapper" id="preparation-form-container">
+  <!-- Progress Tracker -->
+  <div class="prep-progress-bar-container" aria-hidden="true">
+    <div class="prep-progress-header">
+      <span class="prep-progress-label">Service Preparation Form</span>
+      <span class="prep-progress-percent" id="prepProgressText">Section 1 of 9</span>
+    </div>
+    <div class="prep-progress-track">
+      <div class="prep-progress-fill" id="prepProgressBar" style="width: 11%;"></div>
+    </div>
+  </div>
+
+  <!-- Form Status Alert -->
+  <div class="form-status" id="prepStatusAlert" role="alert" aria-live="polite"></div>
+
+  <!-- Main Preparation Form -->
+  <form
+    action="https://myformcapture.com/f/f462cbf8-681f-4da9-89fd-73139c0ee45b"
+    method="POST"
+    enctype="multipart/form-data"
+    id={id}
+    class="prep-form"
+    novalidate
+  >
+    <!-- Hidden Honeypot Field -->
+    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+    <!-- =========================================================================
+         SECTION 1: Your Details
+         ========================================================================= -->
+    <section class="prep-section" data-step="1">
+      <div class="prep-section-header">
+        <div class="prep-step-num">01</div>
+        <div>
+          <h2 class="prep-section-title">Let's start with your details</h2>
+          <p class="prep-section-desc">
+            We'll use this information to confirm your appointment and contact you if we need any additional details before visiting.
+          </p>
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label for="prep-name" class="form-label">Full Name <span class="required">*</span></label>
+          <input
+            type="text"
+            id="prep-name"
+            name="name"
+            class="form-control"
+            placeholder="e.g. David Morrison"
+            required
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="prep-phone" class="form-label">Best Contact Number <span class="required">*</span></label>
+          <input
+            type="tel"
+            id="prep-phone"
+            name="customer_phone"
+            class="form-control"
+            placeholder="0400 000 000"
+            required
+            autocomplete="tel"
+          />
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label for="prep-email" class="form-label">Email Address <span class="required">*</span></label>
+          <input
+            type="email"
+            id="prep-email"
+            name="email"
+            class="form-control"
+            placeholder="david@example.com"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="prep-contact-pref" class="form-label">Preferred Contact Method</label>
+          <select id="prep-contact-pref" name="contact_preference" class="form-control">
+            <option value="Phone call">Phone call</option>
+            <option value="Text message">Text message</option>
+            <option value="Email">Email</option>
+            <option value="No preference" selected>No preference</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Are you the property owner or responsible person?</label>
+        <div class="options-pill-grid">
+          {['Owner', 'Tenant', 'Property manager', 'Business owner', 'Other'].map((option, idx) => (
+            <label class="option-pill">
+              <input
+                type="radio"
+                name="responsible_party"
+                value={option}
+                checked={idx === 0}
+              />
+              <span class="pill-text">{option}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 2: Property and Service Location
+         ========================================================================= -->
+    <section class="prep-section" data-step="2">
+      <div class="prep-section-header">
+        <div class="prep-step-num">02</div>
+        <div>
+          <h2 class="prep-section-title">Where is the work taking place?</h2>
+          <p class="prep-section-desc">
+            Helps our technicians know the property layout, parking, and building type before dispatch.
+          </p>
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label for="prep-address" class="form-label">Property Address <span class="required">*</span></label>
+          <input
+            type="text"
+            id="prep-address"
+            name="service_address"
+            class="form-control"
+            placeholder="e.g. 42 High Street"
+            required
+            autocomplete="street-address"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="prep-suburb" class="form-label">Suburb / City <span class="required">*</span></label>
+          <input
+            type="text"
+            id="prep-suburb"
+            name="service_suburb"
+            class="form-control"
+            placeholder="e.g. North Sydney or Postcode"
+            required
+            autocomplete="address-level2"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="prep-property-type" class="form-label">Property Type</label>
+        <select id="prep-property-type" name="property_type" class="form-control">
+          <option value="House" selected>House</option>
+          <option value="Apartment / Unit">Apartment / Unit</option>
+          <option value="Townhouse">Townhouse</option>
+          <option value="Commercial property">Commercial property</option>
+          <option value="Office">Office</option>
+          <option value="Shop / Retail">Shop / Retail</option>
+          <option value="Industrial property">Industrial property</option>
+          <option value="Other">Other</option>
+          <option value="Not sure">Not sure</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Which area of the property needs attention? <span class="form-hint">(Select all that apply)</span></label>
+        <div class="options-checkbox-grid">
+          {[
+            'Kitchen',
+            'Bathroom',
+            'Bedroom',
+            'Living area',
+            'Garage',
+            'Outdoor area',
+            'Switchboard / electrical room',
+            'Multiple areas',
+            'Entire property',
+            'Other',
+          ].map((area) => (
+            <label class="option-checkbox-card">
+              <input type="checkbox" name="property_areas[]" value={area} />
+              <span class="card-text">{area}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Is the affected area easy to access?</label>
+        <div class="options-pill-grid">
+          {['Yes, easy access', 'Some access restrictions', 'Restricted access', 'Not sure'].map((acc, idx) => (
+            <label class="option-pill">
+              <input type="radio" name="access_ease" value={acc} checked={idx === 0} />
+              <span class="pill-text">{acc}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="prep-access-info" class="form-label">Additional Access Information <span class="form-hint">(Optional)</span></label>
+        <textarea
+          id="prep-access-info"
+          name="access_information"
+          class="form-control"
+          rows="2"
+          placeholder="Tell us about access, parking, stairs, locked areas or anything else we should know."
+        ></textarea>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 3: What Electrical Work Do You Need?
+         ========================================================================= -->
+    <section class="prep-section" data-step="3">
+      <div class="prep-section-header">
+        <div class="prep-step-num">03</div>
+        <div>
+          <h2 class="prep-section-title">What can we help you with?</h2>
+          <p class="prep-section-desc">
+            Choose the service that best describes what you need. If you have more than one issue, you can select multiple items. If you're not sure, that's perfectly fine.
+          </p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="services-select-grid">
+          {[
+            { id: 'srv-fault', label: 'Electrical fault or troubleshooting' },
+            { id: 'srv-outage', label: 'Power outage or loss of power' },
+            { id: 'srv-trip', label: 'Circuit breaker / safety switch keeps tripping' },
+            { id: 'srv-socket', label: 'Electrical switch or socket replacement' },
+            { id: 'srv-light', label: 'Lighting installation or repair' },
+            { id: 'srv-fan', label: 'Ceiling fan installation or repair' },
+            { id: 'srv-wire', label: 'Wiring or rewiring' },
+            { id: 'srv-panel', label: 'Electrical switchboard upgrade' },
+            { id: 'srv-appliance', label: 'Appliance electrical connection' },
+            { id: 'srv-outdoor', label: 'Outdoor or security lighting' },
+            { id: 'srv-smoke', label: 'Smoke alarm installation or issue' },
+            { id: 'srv-inspect', label: 'Electrical inspection' },
+            { id: 'srv-reno', label: 'Renovation or new installation' },
+            { id: 'srv-commercial', label: 'Commercial electrical work' },
+            { id: 'srv-urgent', label: 'Urgent electrical issue' },
+            { id: 'srv-other', label: 'Other', isOther: true },
+            { id: 'srv-notsure', label: 'Not sure' },
+          ].map((item) => (
+            <label class="service-select-card" for={item.id}>
+              <input
+                type="checkbox"
+                id={item.id}
+                name="service_required[]"
+                value={item.label}
+                class={item.isOther ? 'js-toggle-other-service' : ''}
+              />
+              <span class="service-card-title">{item.label}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <!-- Conditional field for Other -->
+      <div class="form-group conditional-box" id="otherServiceWrapper" style="display: none;">
+        <label for="prep-other-service" class="form-label">Tell us what you need help with <span class="required">*</span></label>
+        <input
+          type="text"
+          id="prep-other-service"
+          name="service_required_other"
+          class="form-control"
+          placeholder="Please describe the specific work or request..."
+        />
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 4: Tell Us What's Happening
+         ========================================================================= -->
+    <section class="prep-section" data-step="4">
+      <div class="prep-section-header">
+        <div class="prep-step-num">04</div>
+        <div>
+          <h2 class="prep-section-title">A little more about the issue</h2>
+          <p class="prep-section-desc">
+            Describe what you've noticed in your own words. You don't need to know the technical cause.
+          </p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="prep-issue-desc" class="form-label">Describe the problem or work required <span class="required">*</span></label>
+        <textarea
+          id="prep-issue-desc"
+          name="issue_description"
+          class="form-control"
+          rows="4"
+          placeholder="Tell us what is happening, what needs to be installed or repaired, and any details that may help us understand the job."
+          required
+        ></textarea>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label for="prep-issue-start" class="form-label">When did you first notice the issue?</label>
+          <select id="prep-issue-start" name="issue_start" class="form-control">
+            <option value="Today">Today</option>
+            <option value="Within the last few days" selected>Within the last few days</option>
+            <option value="Within the last week">Within the last week</option>
+            <option value="More than a week ago">More than a week ago</option>
+            <option value="It has been happening for a while">It has been happening for a while</option>
+            <option value="Not sure">Not sure</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="prep-issue-freq" class="form-label">How often does it happen?</label>
+          <select id="prep-issue-freq" name="issue_frequency" class="form-control">
+            <option value="Constantly">Constantly</option>
+            <option value="Intermittently" selected>Intermittently</option>
+            <option value="Only at certain times">Only at certain times</option>
+            <option value="Only when using a particular appliance">Only when using a particular appliance</option>
+            <option value="Only when certain lights or equipment are switched on">Only when certain lights or equipment are switched on</option>
+            <option value="Happened once">Happened once</option>
+            <option value="Not sure">Not sure</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">What have you noticed? <span class="form-hint">(Select all that apply)</span></label>
+        <div class="options-checkbox-grid">
+          {[
+            'No power',
+            'Lights flickering',
+            'Lights not working',
+            'Circuit breaker tripping',
+            'Safety switch tripping',
+            'Burning smell',
+            'Buzzing or unusual noise',
+            'Sparking',
+            'Warm switch or socket',
+            'Damaged cable or visible wiring',
+            'Appliance not working',
+            'Water near electrical equipment',
+            'Other symptoms',
+            'Nothing unusual',
+            'Not sure',
+          ].map((symptom) => (
+            <label class="option-checkbox-card">
+              <input
+                type="checkbox"
+                name="observed_symptoms[]"
+                value={symptom}
+                class={symptom === 'Other symptoms' ? 'js-toggle-other-symptoms' : ''}
+              />
+              <span class="card-text">{symptom}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <!-- Conditional field for Other Symptoms -->
+      <div class="form-group conditional-box" id="otherSymptomsWrapper" style="display: none;">
+        <label for="prep-other-symptoms" class="form-label">Please describe other symptoms you noticed</label>
+        <input
+          type="text"
+          id="prep-other-symptoms"
+          name="observed_symptoms_other"
+          class="form-control"
+          placeholder="e.g. humming sound from ceiling, indicator light flashing..."
+        />
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 5: Equipment and Installation Details
+         ========================================================================= -->
+    <section class="prep-section" data-step="5">
+      <div class="prep-section-header">
+        <div class="prep-step-num">05</div>
+        <div>
+          <h2 class="prep-section-title">A few details about the equipment</h2>
+          <p class="prep-section-desc">
+            If the issue involves a particular appliance, electrical fitting or piece of equipment, these details can help us bring the appropriate replacement parts and tools.
+          </p>
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label for="prep-equipment-type" class="form-label">What equipment or fitting is involved?</label>
+          <select id="prep-equipment-type" name="equipment_type" class="form-control">
+            <option value="Light fitting">Light fitting</option>
+            <option value="Ceiling fan">Ceiling fan</option>
+            <option value="Wall switch">Wall switch</option>
+            <option value="Power socket / outlet">Power socket / outlet</option>
+            <option value="Electrical panel / switchboard">Electrical panel / switchboard</option>
+            <option value="Circuit breaker">Circuit breaker</option>
+            <option value="Safety switch">Safety switch</option>
+            <option value="Appliance">Appliance</option>
+            <option value="Wiring">Wiring</option>
+            <option value="Outdoor electrical equipment">Outdoor electrical equipment</option>
+            <option value="Multiple items">Multiple items</option>
+            <option value="Other">Other</option>
+            <option value="Not sure" selected>Not sure</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="prep-brand" class="form-label">Do you know the brand or model? <span class="form-hint">(Optional)</span></label>
+          <input
+            type="text"
+            id="prep-brand"
+            name="equipment_brand_model"
+            class="form-control"
+            placeholder="e.g. Clipsal, HPM, Clipsal Iconic, Bosch..."
+          />
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label for="prep-equipment-age" class="form-label">Approximately how old is the equipment?</label>
+          <select id="prep-equipment-age" name="equipment_age" class="form-control">
+            <option value="Recently installed">Recently installed</option>
+            <option value="Less than 2 years old">Less than 2 years old</option>
+            <option value="2–5 years old">2–5 years old</option>
+            <option value="5–10 years old">5–10 years old</option>
+            <option value="More than 10 years old">More than 10 years old</option>
+            <option value="Unknown" selected>Unknown</option>
+            <option value="Not applicable">Not applicable</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Has this issue happened before?</label>
+          <div class="options-pill-grid">
+            {['Yes, regularly', 'Yes, occasionally', 'No, this is the first time', 'Not sure'].map((rec, idx) => (
+              <label class="option-pill">
+                <input type="radio" name="issue_recurrence" value={rec} checked={idx === 2} />
+                <span class="pill-text">{rec}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Has anyone previously worked on this issue?</label>
+        <div class="options-pill-grid">
+          <label class="option-pill">
+            <input type="radio" name="previous_work" value="Yes" class="js-toggle-prev-work" />
+            <span class="pill-text">Yes</span>
+          </label>
+          <label class="option-pill">
+            <input type="radio" name="previous_work" value="No" class="js-toggle-prev-work" checked />
+            <span class="pill-text">No</span>
+          </label>
+          <label class="option-pill">
+            <input type="radio" name="previous_work" value="Not sure" class="js-toggle-prev-work" />
+            <span class="pill-text">Not sure</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Conditional field for Previous Work -->
+      <div class="form-group conditional-box" id="previousWorkWrapper" style="display: none;">
+        <label for="prep-prev-work-details" class="form-label">What was done previously?</label>
+        <input
+          type="text"
+          id="prep-prev-work-details"
+          name="previous_work_details"
+          class="form-control"
+          placeholder="e.g. Previous electrician replaced fuse, tenant tried resetting breaker..."
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="prep-identifiers" class="form-label">Is there anything already available that may help us identify the equipment? <span class="form-hint">(Optional)</span></label>
+        <input
+          type="text"
+          id="prep-identifiers"
+          name="equipment_identifiers"
+          class="form-control"
+          placeholder="Model number, brand, previous electrician's notes or other information."
+        />
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 6: Safety and Urgency
+         ========================================================================= -->
+    <section class="prep-section" data-step="6">
+      <div class="prep-section-header">
+        <div class="prep-step-num">06</div>
+        <div>
+          <h2 class="prep-section-title">Is there anything we should know before arriving?</h2>
+          <p class="prep-section-desc">
+            These details help us evaluate safety, understand the urgency, and dispatch appropriately equipped vehicles.
+          </p>
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label for="prep-scope" class="form-label">Is the issue affecting the entire property or a specific area?</label>
+          <select id="prep-scope" name="scope_of_issue" class="form-control">
+            <option value="Entire property">Entire property</option>
+            <option value="One room">One room</option>
+            <option value="Several rooms">Several rooms</option>
+            <option value="One circuit or piece of equipment" selected>One circuit or piece of equipment</option>
+            <option value="Outdoor area">Outdoor area</option>
+            <option value="Not sure">Not sure</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="prep-power-status" class="form-label">Is electricity currently available in the affected area?</label>
+          <select id="prep-power-status" name="current_power_status" class="form-control">
+            <option value="Yes, everything is working" selected>Yes, everything is working</option>
+            <option value="Partially">Partially</option>
+            <option value="No power in the affected area">No power in the affected area</option>
+            <option value="No power throughout the property">No power throughout the property</option>
+            <option value="Not sure">Not sure</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Have you noticed any of the following? <span class="form-hint">(Select all that apply)</span></label>
+        <div class="options-checkbox-grid">
+          {[
+            { label: 'Burning smell', dangerous: true },
+            { label: 'Smoke', dangerous: true },
+            { label: 'Visible sparks', dangerous: true },
+            { label: 'Exposed or damaged wiring', dangerous: true },
+            { label: 'Water near electrical equipment', dangerous: true },
+            { label: 'Hot electrical equipment', dangerous: true },
+            { label: 'Repeated circuit breaker trips', dangerous: false },
+            { label: 'Unusual sounds', dangerous: false },
+            { label: 'None of these', dangerous: false },
+            { label: 'Not sure', dangerous: false },
+          ].map((item) => (
+            <label class="option-checkbox-card">
+              <input
+                type="checkbox"
+                name="safety_hazards[]"
+                value={item.label}
+                class={item.dangerous ? 'js-danger-trigger' : ''}
+              />
+              <span class="card-text">{item.label}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <!-- Prominent, Calm Safety Notice (Shown dynamically if dangerous hazard checked) -->
+      <div class="safety-advisory-banner" id="safetyAdvisoryBanner" style="display: none;" role="note">
+        <div class="safety-advisory-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </div>
+        <div class="safety-advisory-content">
+          <strong>Important Safety Notice</strong>
+          <p>
+            Electrical hazards can be dangerous. If you notice smoke, active sparking, burning or an immediate danger, keep away from the affected area and contact emergency services or an appropriately qualified emergency electrician. Do not attempt to investigate or repair electrical equipment yourself.
+          </p>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top: 1.25rem;">
+        <label for="prep-urgency" class="form-label">How urgent is the service?</label>
+        <select id="prep-urgency" name="service_urgency" class="form-control">
+          <option value="Emergency — immediate safety concern">Emergency — immediate safety concern</option>
+          <option value="Urgent — affecting essential power or equipment">Urgent — affecting essential power or equipment</option>
+          <option value="As soon as reasonably possible" selected>As soon as reasonably possible</option>
+          <option value="Routine service">Routine service</option>
+          <option value="Flexible">Flexible</option>
+          <option value="Not sure">Not sure</option>
+        </select>
+        <span class="form-subtext">Note: Emergency availability subject to scheduling. We will contact you promptly to confirm timing.</span>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 7: Site and Access Information
+         ========================================================================= -->
+    <section class="prep-section" data-step="7">
+      <div class="prep-section-header">
+        <div class="prep-step-num">07</div>
+        <div>
+          <h2 class="prep-section-title">Help us plan the visit</h2>
+          <p class="prep-section-desc">
+            Helps us ensure we bring appropriate ladders, access platforms, and plan arrival logistics.
+          </p>
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label for="prep-access-avail" class="form-label">Is someone available to provide access?</label>
+          <select id="prep-access-avail" name="access_availability" class="form-control">
+            <option value="Yes, I will be there" selected>Yes, I will be there</option>
+            <option value="Someone else will provide access">Someone else will provide access</option>
+            <option value="Property manager / tenant coordination required">Property manager / tenant coordination required</option>
+            <option value="Access arrangements still need to be confirmed">Access arrangements still need to be confirmed</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="prep-preferred-date" class="form-label">Preferred service date <span class="form-hint">(Optional)</span></label>
+          <input
+            type="date"
+            id="prep-preferred-date"
+            name="preferred_date"
+            class="form-control"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Preferred time</label>
+        <div class="options-pill-grid">
+          {['Morning', 'Afternoon', 'Any time', 'Flexible'].map((t, idx) => (
+            <label class="option-pill">
+              <input type="radio" name="preferred_time" value={t} checked={idx === 3} />
+              <span class="pill-text">{t}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Are there any access considerations? <span class="form-hint">(Select all that apply)</span></label>
+        <div class="options-checkbox-grid">
+          {[
+            'Parking available',
+            'Limited parking',
+            'Stairs',
+            'Restricted access',
+            'High ceilings',
+            'Outdoor access required',
+            'Pets at property',
+            'Commercial access arrangements',
+            'Tenant / property manager coordination',
+            'Other',
+            'Not sure',
+          ].map((item) => (
+            <label class="option-checkbox-card">
+              <input type="checkbox" name="site_considerations[]" value={item} />
+              <span class="card-text">{item}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="prep-site-notes" class="form-label">Additional Site Information <span class="form-hint">(Optional)</span></label>
+        <textarea
+          id="prep-site-notes"
+          name="additional_site_notes"
+          class="form-control"
+          rows="2"
+          placeholder="Anything else that would help us plan the visit?"
+        ></textarea>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 8: Photos and Videos
+         ========================================================================= -->
+    <section class="prep-section" data-step="8">
+      <div class="prep-section-header">
+        <div class="prep-step-num">08</div>
+        <div>
+          <h2 class="prep-section-title">A photo can make all the difference</h2>
+          <p class="prep-section-desc">
+            If possible, upload a few pictures of the affected area, electrical equipment or the issue itself. Photos and videos are optional, but they help us assess the job beforehand and prepare the right tools, parts, and safety gear.
+          </p>
+        </div>
+      </div>
+
+      <!-- Photo Upload Area -->
+      <div class="upload-block">
+        <label class="upload-label">
+          <strong>Upload photos <span class="form-hint">(Optional &bull; Up to 5 photos)</span></strong>
+          <span class="upload-hint-sub">Show the affected area, equipment, switchboard, fitting or visible issue. (JPG, JPEG, PNG, WebP)</span>
+        </label>
+
+        <div class="dropzone" id="photoDropzone">
+          <input
+            type="file"
+            id="prep-photos-input"
+            name="photos[]"
+            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+            multiple
+            class="dropzone-file-input"
+            aria-label="Upload photos"
+          />
+          <div class="dropzone-ui">
+            <div class="dropzone-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+            </div>
+            <div class="dropzone-copy">
+              <span class="dropzone-prompt"><strong>Click to browse</strong> or drag and drop photos here</span>
+              <span class="dropzone-meta">Up to 5 images &bull; JPG, PNG or WebP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selected Photos List -->
+        <div class="selected-files-list" id="selectedPhotosContainer" style="display: none;"></div>
+      </div>
+
+      <!-- Video Upload Area -->
+      <div class="upload-block" style="margin-top: 1.5rem;">
+        <label class="upload-label">
+          <strong>Upload a short video <span class="form-hint">(Optional &bull; 1 short clip)</span></strong>
+          <span class="upload-hint-sub">A short clip can help show an intermittent issue, unusual sound or how the problem occurs. (MP4, MOV, WebM)</span>
+        </label>
+
+        <div class="dropzone" id="videoDropzone">
+          <input
+            type="file"
+            id="prep-video-input"
+            name="video"
+            accept=".mp4,.mov,.webm,video/mp4,video/quicktime,video/webm"
+            class="dropzone-file-input"
+            aria-label="Upload a short video"
+          />
+          <div class="dropzone-ui">
+            <div class="dropzone-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+              </svg>
+            </div>
+            <div class="dropzone-copy">
+              <span class="dropzone-prompt"><strong>Click to browse</strong> or drag and drop a short video</span>
+              <span class="dropzone-meta">1 video &bull; MP4, MOV or WebM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selected Video Item -->
+        <div class="selected-files-list" id="selectedVideoContainer" style="display: none;"></div>
+      </div>
+
+      <div class="upload-file-limit-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span>Combined attachments are recommended up to 100 MB for fast upload.</span>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 9: Final Review & Submission
+         ========================================================================= -->
+    <section class="prep-section" data-step="9">
+      <div class="prep-section-header">
+        <div class="prep-step-num">09</div>
+        <div>
+          <h2 class="prep-section-title">Before you send your details</h2>
+          <p class="prep-section-desc">
+            Review your submission. Remember: if you were unsure about any technical question, that is completely normal and our electricians will inspect everything on-site.
+          </p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="acknowledgement-card">
+          <input type="checkbox" name="acknowledgement" value="Confirmed" checked />
+          <span class="ack-text">
+            <strong>I've provided the information I currently know.</strong>
+            <span>Some details may be unknown or approximate, and that's okay.</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label for="prep-final-notes" class="form-label">Anything else you'd like us to know? <span class="form-hint">(Optional)</span></label>
+        <textarea
+          id="prep-final-notes"
+          name="additional_notes"
+          class="form-control"
+          rows="3"
+          placeholder="Special instructions, gate codes, preferred parking, or any other notes..."
+        ></textarea>
+      </div>
+
+      <!-- Submit Action Area -->
+      <div class="submit-action-area">
+        <button type="submit" class="btn btn-primary btn-lg submit-prep-btn" id="prepSubmitBtn">
+          <span class="btn-text">Send Service Details</span>
+          <span class="btn-spinner" style="display: none;" aria-hidden="true">
+            <svg style="animation: spin 1s linear infinite; display: inline-block; width: 1.1em; height: 1.1em; vertical-align: middle; margin-right: 0.4rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
+              <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"></path>
+            </svg>
+            Submitting Details...
+          </span>
+        </button>
+        <span class="submit-privacy-note">Your information is handled strictly for scheduling and technical preparation.</span>
+      </div>
+    </section>
+  </form>
+
+  <!-- Success Panel (Displayed after successful AJAX submission) -->
+  <div class="prep-success-panel" id="prepSuccessPanel" style="display: none;" role="region" aria-label="Submission Confirmation">
+    <div class="success-icon-badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    <h2>Thanks — we've received your service details.</h2>
+    <p class="lead">
+      Your information has been submitted successfully. These details will help our electricians review the job, assess safety requirements, and arrive with the appropriate tools and equipment for your visit.
+    </p>
+    <div class="success-summary-box" id="successAttachmentsNote">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+      </svg>
+      <span id="attachmentsSummaryText">Any uploaded photos or video files have been safely included with your submission.</span>
+    </div>
+
+    <div class="success-actions">
+      <a href="/" class="btn btn-primary btn-lg">Back to Home</a>
+      <button type="button" class="btn btn-secondary btn-lg" id="prepSubmitAnotherBtn">Submit Another Request</button>
+    </div>
+  </div>
+
+  <FormAttribution />
+</div>
+
+<!-- Client-side Interactive Form Script -->
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    initServicePreparationForm();
+  });
+
+  function initServicePreparationForm() {
+    const form = document.querySelector('#service-preparation-form');
+    if (!form) return;
+
+    const container = document.getElementById('preparation-form-container');
+    const submitBtn = document.getElementById('prepSubmitBtn');
+    const statusAlert = document.getElementById('prepStatusAlert');
+    const successPanel = document.getElementById('prepSuccessPanel');
+    const progressBar = document.getElementById('prepProgressBar');
+    const progressText = document.getElementById('prepProgressText');
+
+    // Conditional Toggles: Other Service
+    const otherServiceCheckbox = document.querySelector('.js-toggle-other-service');
+    const otherServiceWrapper = document.getElementById('otherServiceWrapper');
+    if (otherServiceCheckbox && otherServiceWrapper) {
+      otherServiceCheckbox.addEventListener('change', () => {
+        otherServiceWrapper.style.display = otherServiceCheckbox.checked ? 'block' : 'none';
+        if (otherServiceCheckbox.checked) {
+          otherServiceWrapper.querySelector('input')?.focus();
+        }
+      });
+    }
+
+    // Conditional Toggles: Other Symptoms
+    const otherSymptomsCheckbox = document.querySelector('.js-toggle-other-symptoms');
+    const otherSymptomsWrapper = document.getElementById('otherSymptomsWrapper');
+    if (otherSymptomsCheckbox && otherSymptomsWrapper) {
+      otherSymptomsCheckbox.addEventListener('change', () => {
+        otherSymptomsWrapper.style.display = otherSymptomsCheckbox.checked ? 'block' : 'none';
+        if (otherSymptomsCheckbox.checked) {
+          otherSymptomsWrapper.querySelector('input')?.focus();
+        }
+      });
+    }
+
+    // Conditional Toggles: Previous Work Details
+    const prevWorkRadios = document.querySelectorAll('.js-toggle-prev-work');
+    const prevWorkWrapper = document.getElementById('previousWorkWrapper');
+    if (prevWorkRadios.length && prevWorkWrapper) {
+      prevWorkRadios.forEach((r) => {
+        r.addEventListener('change', () => {
+          const isYes = document.querySelector('.js-toggle-prev-work[value="Yes"]')?.checked;
+          prevWorkWrapper.style.display = isYes ? 'block' : 'none';
+          if (isYes) prevWorkWrapper.querySelector('input')?.focus();
+        });
+      });
+    }
+
+    // Safety Advisory Notice (Calm trigger on dangerous conditions)
+    const dangerCheckboxes = document.querySelectorAll('.js-danger-trigger');
+    const safetyBanner = document.getElementById('safetyAdvisoryBanner');
+    function checkSafetyConditions() {
+      if (!safetyBanner) return;
+      let hasDanger = false;
+      dangerCheckboxes.forEach((cb) => {
+        if (cb.checked) hasDanger = true;
+      });
+      safetyBanner.style.display = hasDanger ? 'flex' : 'none';
+    }
+    dangerCheckboxes.forEach((cb) => {
+      cb.addEventListener('change', checkSafetyConditions);
+    });
+
+    // File Upload Handling: Photos (max 5) and Video (max 1)
+    const photoInput = document.getElementById('prep-photos-input');
+    const photoContainer = document.getElementById('selectedPhotosContainer');
+    const videoInput = document.getElementById('prep-video-input');
+    const videoContainer = document.getElementById('selectedVideoContainer');
+
+    // DataTransfer stores for maintaining selected files across browse actions
+    let photosDT = new DataTransfer();
+    let videoFile = null;
+
+    function renderPhotoList() {
+      if (!photoContainer) return;
+      photoContainer.innerHTML = '';
+      if (photosDT.files.length === 0) {
+        photoContainer.style.display = 'none';
+        return;
+      }
+      photoContainer.style.display = 'grid';
+
+      Array.from(photosDT.files).forEach((file, index) => {
+        const item = document.createElement('div');
+        item.className = 'file-preview-card';
+
+        const sizeKb = (file.size / 1024).toFixed(0);
+        const sizeStr = file.size > 1024 * 1024 
+          ? (file.size / (1024 * 1024)).toFixed(1) + ' MB'
+          : sizeKb + ' KB';
+
+        item.innerHTML = `
+          <div class="file-preview-info">
+            <span class="file-badge">Photo</span>
+            <span class="file-name" title="${file.name}">${file.name}</span>
+            <span class="file-size">${sizeStr}</span>
+          </div>
+          <button type="button" class="file-remove-btn" data-photo-idx="${index}" aria-label="Remove ${file.name}">&times;</button>
+        `;
+
+        item.querySelector('.file-remove-btn')?.addEventListener('click', () => {
+          removePhoto(index);
+        });
+
+        photoContainer.appendChild(item);
+      });
+
+      if (photoInput) {
+        photoInput.files = photosDT.files;
+      }
+    }
+
+    function removePhoto(idx) {
+      const nextDT = new DataTransfer();
+      Array.from(photosDT.files).forEach((f, i) => {
+        if (i !== idx) nextDT.items.add(f);
+      });
+      photosDT = nextDT;
+      renderPhotoList();
+    }
+
+    if (photoInput) {
+      photoInput.addEventListener('change', () => {
+        if (!photoInput.files) return;
+        const newFiles = Array.from(photoInput.files);
+        for (const f of newFiles) {
+          if (photosDT.files.length >= 5) {
+            alert('A maximum of 5 photos can be uploaded.');
+            break;
+          }
+          photosDT.items.add(f);
+        }
+        renderPhotoList();
+      });
+    }
+
+    function renderVideoList() {
+      if (!videoContainer) return;
+      videoContainer.innerHTML = '';
+      if (!videoFile) {
+        videoContainer.style.display = 'none';
+        return;
+      }
+      videoContainer.style.display = 'grid';
+
+      const sizeStr = (videoFile.size / (1024 * 1024)).toFixed(1) + ' MB';
+      const item = document.createElement('div');
+      item.className = 'file-preview-card';
+      item.innerHTML = `
+        <div class="file-preview-info">
+          <span class="file-badge video-badge">Video</span>
+          <span class="file-name" title="${videoFile.name}">${videoFile.name}</span>
+          <span class="file-size">${sizeStr}</span>
+        </div>
+        <button type="button" class="file-remove-btn" id="removeVideoBtn" aria-label="Remove video">&times;</button>
+      `;
+
+      item.querySelector('#removeVideoBtn')?.addEventListener('click', () => {
+        videoFile = null;
+        if (videoInput) videoInput.value = '';
+        renderVideoList();
+      });
+
+      videoContainer.appendChild(item);
+    }
+
+    if (videoInput) {
+      videoInput.addEventListener('change', () => {
+        if (videoInput.files && videoInput.files[0]) {
+          videoFile = videoInput.files[0];
+          renderVideoList();
+        }
+      });
+    }
+
+    // Drag and drop support
+    ['photoDropzone', 'videoDropzone'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      ['dragenter', 'dragover'].forEach((eventName) => {
+        el.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          el.classList.add('drag-active');
+        });
+      });
+      ['dragleave', 'drop'].forEach((eventName) => {
+        el.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          el.classList.remove('drag-active');
+        });
+      });
+      el.addEventListener('drop', (e) => {
+        if (!e.dataTransfer || !e.dataTransfer.files) return;
+        const droppedFiles = e.dataTransfer.files;
+        if (id === 'photoDropzone' && photoInput) {
+          for (let i = 0; i < droppedFiles.length; i++) {
+            if (photosDT.files.length >= 5) break;
+            photosDT.items.add(droppedFiles[i]);
+          }
+          renderPhotoList();
+        } else if (id === 'videoDropzone' && videoInput) {
+          if (droppedFiles[0]) {
+            videoFile = droppedFiles[0];
+            const vDT = new DataTransfer();
+            vDT.items.add(droppedFiles[0]);
+            videoInput.files = vDT.files;
+            renderVideoList();
+          }
+        }
+      });
+    });
+
+    // Lightweight Section Progress Indicator
+    const sections = form.querySelectorAll('.prep-section');
+    function updateProgressOnScroll() {
+      let currentStep = 1;
+      const scrollPos = window.scrollY + 200;
+      sections.forEach((sec, idx) => {
+        if (scrollPos >= sec.offsetTop) {
+          currentStep = idx + 1;
+        }
+      });
+      const pct = Math.round((currentStep / sections.length) * 100);
+      if (progressBar) progressBar.style.width = pct + '%';
+      if (progressText) progressText.textContent = `Section ${currentStep} of ${sections.length}`;
+    }
+    window.addEventListener('scroll', updateProgressOnScroll, { passive: true });
+
+    // Submit handler with FormData and validation
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      // Basic client validation
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      // Validate total file sizes (~100 MB max)
+      let totalBytes = 0;
+      Array.from(photosDT.files).forEach((f) => (totalBytes += f.size));
+      if (videoFile) totalBytes += videoFile.size;
+
+      const maxBytes = 100 * 1024 * 1024;
+      if (totalBytes > maxBytes) {
+        showStatus('error', 'Your selected files are larger than the 100 MB upload limit. Please choose smaller files or upload fewer files.');
+        return;
+      }
+
+      clearStatus();
+      setSubmittingState(true);
+
+      const formData = new FormData(form);
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            'X-Requested-With': 'XMLHttpRequest',
+          },
+          body: formData,
+        });
+
+        if (response.ok) {
+          // Success State
+          form.reset();
+          photosDT = new DataTransfer();
+          videoFile = null;
+          renderPhotoList();
+          renderVideoList();
+
+          const totalFilesCount = formData.getAll('photos[]').filter((f) => f && f.name).length + (formData.get('video')?.name ? 1 : 0);
+          const attachText = document.getElementById('attachmentsSummaryText');
+          if (attachText) {
+            attachText.textContent = totalFilesCount > 0
+              ? `${totalFilesCount} file attachment(s) were successfully uploaded with your details.`
+              : 'No attachments were uploaded. If you take photos later, you can share them with your electrician upon arrival.';
+          }
+
+          form.style.display = 'none';
+          if (progressBar?.parentElement) progressBar.parentElement.style.display = 'none';
+          if (successPanel) {
+            successPanel.style.display = 'block';
+            successPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        } else {
+          let errorMsg = 'Could not submit your service details. Please check your information or call our office at (02) 8912 4430.';
+          try {
+            const data = await response.json();
+            if (data && (data.error || data.message)) errorMsg = data.error || data.message;
+          } catch {}
+          showStatus('error', errorMsg);
+        }
+      } catch (err) {
+        showStatus('error', 'A network connection error occurred while sending your details. Please check your connection or contact us directly at (02) 8912 4430.');
+      } finally {
+        setSubmittingState(false);
+      }
+    });
+
+    // Reset handler for "Submit Another Request"
+    const submitAnotherBtn = document.getElementById('prepSubmitAnotherBtn');
+    if (submitAnotherBtn) {
+      submitAnotherBtn.addEventListener('click', () => {
+        if (successPanel) successPanel.style.display = 'none';
+        if (progressBar?.parentElement) progressBar.parentElement.style.display = 'block';
+        form.style.display = 'block';
+        form.reset();
+        clearStatus();
+        window.scrollTo({ top: form.offsetTop - 80, behavior: 'smooth' });
+      });
+    }
+
+    function setSubmittingState(busy) {
+      if (!submitBtn) return;
+      submitBtn.disabled = busy;
+      const textEl = submitBtn.querySelector('.btn-text');
+      const spinnerEl = submitBtn.querySelector('.btn-spinner');
+      if (textEl) textEl.style.display = busy ? 'none' : 'inline';
+      if (spinnerEl) spinnerEl.style.display = busy ? 'inline-flex' : 'none';
+    }
+
+    function showStatus(type, msg) {
+      if (!statusAlert) return;
+      statusAlert.className = `form-status form-status-${type} active`;
+      statusAlert.innerHTML = msg;
+      statusAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function clearStatus() {
+      if (!statusAlert) return;
+      statusAlert.className = 'form-status';
+      statusAlert.innerHTML = '';
+    }
+  }
+</script>
+
+<style>
+  /* ==========================================================================
+     Service Preparation Form Styling
+     ========================================================================== */
+  .prep-form-wrapper {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    padding: 2.5rem 2.25rem;
+  }
+
+  /* Progress Bar */
+  .prep-progress-bar-container {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-light-gray);
+  }
+
+  .prep-progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8125rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .prep-progress-label {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-navy);
+  }
+
+  .prep-progress-percent {
+    color: var(--color-electric-blue);
+    font-weight: 600;
+  }
+
+  .prep-progress-track {
+    width: 100%;
+    height: 6px;
+    background: var(--color-off-white);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--color-light-gray);
+  }
+
+  .prep-progress-fill {
+    height: 100%;
+    background: var(--color-electric-blue);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  /* Section Grouping */
+  .prep-section {
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--color-light-gray);
+    scroll-margin-top: 100px;
+  }
+
+  .prep-section:first-of-type {
+    padding-top: 0;
+  }
+
+  .prep-section:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .prep-section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .prep-step-num {
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--color-electric-blue);
+    background: rgba(40, 104, 216, 0.08);
+    border: 1px solid rgba(40, 104, 216, 0.2);
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .prep-section-title {
+    font-size: 1.35rem;
+    color: var(--color-navy);
+    margin-bottom: 0.35rem;
+  }
+
+  .prep-section-desc {
+    font-size: 0.925rem;
+    color: var(--color-text-light);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .form-hint {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--color-muted);
+    margin-left: 0.35rem;
+  }
+
+  .form-subtext {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    margin-top: 0.35rem;
+  }
+
+  /* Option Pill Radio / Filter Grid */
+  .options-pill-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .option-pill {
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+  }
+
+  .option-pill input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .option-pill .pill-text {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: var(--color-off-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-charcoal);
+    transition: all var(--transition-fast);
+  }
+
+  .option-pill input:checked + .pill-text {
+    background: rgba(40, 104, 216, 0.1);
+    border-color: var(--color-electric-blue);
+    color: var(--color-electric-blue);
+    font-weight: 600;
+  }
+
+  .option-pill:hover .pill-text {
+    border-color: var(--color-electric-blue);
+  }
+
+  /* Checkbox Option Cards Grid */
+  .options-checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 0.65rem;
+  }
+
+  .option-checkbox-card {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem 0.85rem;
+    background: var(--color-off-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .option-checkbox-card:hover {
+    border-color: var(--color-electric-blue);
+  }
+
+  .option-checkbox-card input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--color-electric-blue);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .option-checkbox-card .card-text {
+    color: var(--color-navy);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  /* Services Select Grid */
+  .services-select-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .service-select-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.75rem 0.9rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    user-select: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .service-select-card:hover {
+    border-color: var(--color-electric-blue);
+    background-color: var(--color-off-white);
+  }
+
+  .service-select-card input[type="checkbox"] {
+    margin-top: 3px;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--color-electric-blue);
+    flex-shrink: 0;
+  }
+
+  .service-card-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-navy);
+    line-height: 1.35;
+  }
+
+  /* Conditional Box */
+  .conditional-box {
+    margin-top: 1rem;
+    padding: 1.25rem;
+    background: var(--color-off-white);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-electric-blue);
+    border-radius: var(--radius-sm);
+  }
+
+  /* Safety Advisory Banner */
+  .safety-advisory-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background: #FFF7ED;
+    border: 1px solid #FED7AA;
+    border-left: 4px solid #EA580C;
+    border-radius: var(--radius-sm);
+    padding: 1.25rem;
+    margin-top: 1.25rem;
+  }
+
+  .safety-advisory-icon {
+    width: 28px;
+    height: 28px;
+    color: #EA580C;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .safety-advisory-content strong {
+    display: block;
+    color: #9A3412;
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .safety-advisory-content p {
+    color: #7C2D12;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* Upload Blocks & Dropzone */
+  .upload-block {
+    background: var(--color-off-white);
+    border: 1px solid var(--color-light-gray);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.5rem;
+  }
+
+  .upload-label {
+    display: block;
+    margin-bottom: 0.85rem;
+  }
+
+  .upload-label strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--color-navy);
+  }
+
+  .upload-hint-sub {
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+
+  .dropzone {
+    position: relative;
+    border: 2px dashed #CBD5E1;
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    padding: 1.75rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .dropzone:hover,
+  .dropzone.drag-active {
+    border-color: var(--color-electric-blue);
+    background: #F8FAFD;
+  }
+
+  .dropzone-file-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .dropzone-ui {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .dropzone-icon {
+    width: 40px;
+    height: 40px;
+    color: var(--color-electric-blue);
+    background: #EEF4FD;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dropzone-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .dropzone-prompt {
+    font-size: 0.9rem;
+    color: var(--color-charcoal);
+  }
+
+  .dropzone-prompt strong {
+    color: var(--color-electric-blue);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .dropzone-meta {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--color-muted);
+  }
+
+  /* Selected Files Preview List */
+  .selected-files-list {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.65rem;
+  }
+
+  .file-preview-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .file-preview-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .file-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-electric-blue);
+  }
+
+  .file-badge.video-badge {
+    color: #9333EA;
+  }
+
+  .file-name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-navy);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 160px;
+  }
+
+  .file-size {
+    font-size: 0.72rem;
+    color: var(--color-muted);
+  }
+
+  .file-remove-btn {
+    border: none;
+    background: var(--color-off-white);
+    color: var(--color-muted);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .file-remove-btn:hover {
+    background: #FEE2E2;
+    color: #DC2626;
+  }
+
+  .upload-file-limit-note {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    margin-top: 0.85rem;
+  }
+
+  .upload-file-limit-note svg {
+    width: 16px;
+    height: 16px;
+    color: var(--color-electric-blue);
+    flex-shrink: 0;
+  }
+
+  /* Acknowledgement Card */
+  .acknowledgement-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1.25rem;
+    background: #F8FAFD;
+    border: 1px solid #D6E4FA;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .acknowledgement-card input[type="checkbox"] {
+    margin-top: 3px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-electric-blue);
+    flex-shrink: 0;
+  }
+
+  .ack-text strong {
+    display: block;
+    color: var(--color-navy);
+    font-size: 0.95rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .ack-text span {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+  }
+
+  /* Submit Action Area */
+  .submit-action-area {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-light-gray);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .submit-prep-btn {
+    width: 100%;
+    max-width: 420px;
+    padding: 0.95rem 2rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .submit-privacy-note {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    text-align: center;
+  }
+
+  /* Success Panel */
+  .prep-success-panel {
+    text-align: center;
+    padding: 3rem 1.5rem;
+  }
+
+  .success-icon-badge {
+    width: 64px;
+    height: 64px;
+    background: #DCFCE7;
+    color: #16A34A;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+  }
+
+  .success-icon-badge svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .prep-success-panel h2 {
+    font-size: 1.85rem;
+    color: var(--color-navy);
+    margin-bottom: 1rem;
+  }
+
+  .prep-success-panel .lead {
+    max-width: 640px;
+    margin: 0 auto 1.75rem;
+  }
+
+  .success-summary-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--color-off-white);
+    border: 1px solid var(--color-light-gray);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1.25rem;
+    font-size: 0.875rem;
+    color: var(--color-charcoal);
+    margin-bottom: 2.25rem;
+  }
+
+  .success-summary-box svg {
+    width: 18px;
+    height: 18px;
+    color: var(--color-electric-blue);
+    flex-shrink: 0;
+  }
+
+  .success-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    .prep-form-wrapper {
+      padding: 1.5rem 1.15rem;
+    }
+
+    .prep-section-header {
+      gap: 0.85rem;
+    }
+
+    .prep-step-num {
+      width: 32px;
+      height: 32px;
+      font-size: 0.95rem;
+    }
+
+    .prep-section-title {
+      font-size: 1.2rem;
+    }
+
+    .options-checkbox-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .services-select-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .submit-prep-btn {
+      max-width: none;
+      width: 100%;
+    }
+  }
+</style>
