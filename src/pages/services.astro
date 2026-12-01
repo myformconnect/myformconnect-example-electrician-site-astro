@@ -158,7 +158,7 @@ const servicesList = [
                 </ul>
               </div>
               <div class="service-action">
-                <a href={`/contact?service=${encodeURIComponent(service.title)}#quote`} class="btn btn-primary">
+                <a href={`/?service=${encodeURIComponent(service.title)}#home-quote`} class="btn btn-primary">
                   Request Quote for {service.title}
                 </a>
               </div>
@@ -207,7 +207,7 @@ const servicesList = [
         Speak with our friendly team today for advice, quotes, or to schedule an on-site consultation.
       </p>
       <div class="btn-group" style="justify-content: center;">
-        <a href="/contact#quote" class="btn btn-accent btn-lg">Request a Free Quote</a>
+        <a href="/#home-quote" class="btn btn-accent btn-lg">Request a Free Quote</a>
         <a href="/contact" data-booking-popup class="btn btn-secondary btn-lg">Book a Consultation</a>
       </div>
       <p class="service-prep-hint" style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--color-muted);">

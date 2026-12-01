@@ -2,6 +2,7 @@
 // MainLayout.astro
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import BookingWidget from '../components/BookingWidget.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -94,6 +95,9 @@ const description = Astro.props.description;
       <slot />
     </main>
     <Footer />
+
+    <!-- Global Floating Booking Bubble & Popup Modal -->
+    <BookingWidget />
 
     <!-- Forms Script -->
     <script src="../scripts/forms.js"></script>
